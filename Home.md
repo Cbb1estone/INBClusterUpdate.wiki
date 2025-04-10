@@ -41,3 +41,4 @@ Este repositorio documenta paso a paso cómo replicamos un **cluster con Gluster
 | [VM creations](./VM-creations) | Instrucciones para crear máquinas virtuales en Azure |
 
 ---
+￣︶￣）↗

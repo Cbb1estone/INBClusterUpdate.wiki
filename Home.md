@@ -30,6 +30,7 @@ Este repositorio documenta paso a paso cómo replicamos un **cluster con Gluster
 🖥️ GlusterFS  →  Almacenamiento distribuido y redundante.  
 👥 NIS        →  Autenticación centralizada de usuarios.  
 ☁️ Azure      →  Entorno de pruebas en la nube.  
+```
 
 ## 🧭 Guía Rápida
 
@@ -40,5 +41,3 @@ Este repositorio documenta paso a paso cómo replicamos un **cluster con Gluster
 | [VM creations](./VM-creations) | Instrucciones para crear máquinas virtuales en Azure |
 
 ---
-
-（￣︶￣）↗ ¡Únete al proyecto!

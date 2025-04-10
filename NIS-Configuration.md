@@ -1,14 +1,14 @@
-# Implementación de NIS (Network Information Service) con Maestro (hanh), Esclavo (nyquist) y Clientes
+# Implementación de NIS (Network Information Service) con Maestro (hahn), Esclavo (nyquist) y Clientes
 
 Esta guía documenta paso a paso la instalación, configuración y prueba de un entorno NIS con:
 
-- **Servidor Maestro (hanh)**: Publica los mapas NIS (usuarios, grupos, etc.)
+- **Servidor Maestro (hahn)**: Publica los mapas NIS (usuarios, grupos, etc.)
 - **Servidor Esclavo (nyquist)**: Replica los mapas y atiende peticiones como respaldo o para balanceo
 - **Clientes**: Usan los mapas para autenticación
 
 ---
 
-## [SERVIDOR MAESTRO - hanh] Configuración Inicial
+## [SERVIDOR MAESTRO - hahn] Configuración Inicial
 
 ### 1. Instalar NIS
 ```bash
@@ -79,7 +79,7 @@ NISCLIENT=true
 sudo nano /etc/yp.conf
 ```
 ```
-domain Fsdbid server hanh
+domain Fsdbid server hahn
 ```
 
 ### 5. Configurar NSS (Name Service Switch)
@@ -107,7 +107,7 @@ sudo nano /etc/shadow
 
 ### 7. Inicializar sincronización desde el maestro
 ```bash
-sudo ypinit -s hanh
+sudo ypinit -s hahn
 ```
 
 ### 8. Reiniciar servicios
@@ -147,7 +147,7 @@ NISCLIENT=true
 sudo nano /etc/yp.conf
 ```
 ```
-domain Fsdbid server hanh
+domain Fsdbid server hahn
 # o para esclavo:
 domain Fsdbid server nyquist
 ```
@@ -200,7 +200,7 @@ ypcat passwd
 
 ---
 
-## [Opcional] Crear Usuario NIS (en hanh)
+## [Opcional] Crear Usuario NIS (en hahn)
 
 ### 1. Crear usuario y asignar password
 ```bash
@@ -230,7 +230,7 @@ ssh-keygen -b 4096 -t rsa
 
 ### 2. Copiar al servidor
 ```bash
-ssh-copy-id user124@hanh
+ssh-copy-id user124@hahn
 ```
 
 ### 3. Verificar en el servidor
@@ -240,16 +240,16 @@ cat ~/.ssh/authorized_keys
 
 ---
 
-## Balanceo y Redundancia entre hanh y nyquist
+## Balanceo y Redundancia entre hahn y nyquist
 
 ### Opción 1: Configuración múltiple en `/etc/yp.conf`
 ```bash
-domain Fsdbid server hanh
+domain Fsdbid server hahn
 domain Fsdbid server nyquist
 ```
 
 ### Opción 2: Repartir manualmente clientes
-- La mitad apunta a hanh
+- La mitad apunta a hahn
 - La otra mitad a nyquist
 
 ### Opción 3: DNS round-robin
@@ -270,8 +270,8 @@ Esto reparte carga automáticamente según la respuesta DNS.
 ## Conclusión
 
 Con esta arquitectura puedes tener:
-- Redundancia: si hanh falla, nyquist sigue sirviendo.
-- Balanceo: distribuir clientes entre hanh y nyquist.
+- Redundancia: si hahn falla, nyquist sigue sirviendo.
+- Balanceo: distribuir clientes entre hahn y nyquist.
 - Escalabilidad: puedes añadir más esclavos si crece tu red.
 
 Puedes complementar esta guía con scripts automatizados para que nuevos clientes se configuren más rápido.

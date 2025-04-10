@@ -1,9 +1,9 @@
 # Instalación y Configuración de GlusterFS en el Clúster
 
 > **Nota:** Todos los nodos deben configurarse de manera similar. Las IPs privadas mencionadas corresponden a cada nodo del clúster.
-> Para ver la IP privada de un nodo, puedes usar el comando:  
-> `ip a | grep inet` o `hostname -I`  
-> Busca una IP en el rango de tu red local, por ejemplo `10.x.x.x`.
+> Para ver la IP privada de un nodo, puedes usar el comando:
+> `ip a | grep inet` o `hostname -I`
+> Busca una IP en el rango de tu red local, por ejemplo `172.24.220.x`.
 
 ## 1. Instalación de GlusterFS
 
@@ -34,17 +34,19 @@ Edita el archivo `/etc/hosts` en cada nodo para que se reconozcan entre sí por 
 sudo vi /etc/hosts
 ```
 
-Agrega las IPs privadas (estas IPs son ejemplos, reemplázalas por las IPs reales de tus nodos):
+Agrega las IPs privadas reales de tus nodos:
 
 ```
-10.0.0.5 Gates     # IP privada del nodo Gates
-10.0.0.6 Hopper    # IP privada del nodo Hopper
-10.0.0.4 Turing    # IP privada del nodo Turing
+172.24.220.121 hahn     # IP privada del nodo Hahn
+172.24.220.126 nyquist  # IP privada del nodo Nyquist
+172.24.220.124 demian   # IP privada del nodo Demian
 ```
 
-> Puedes verificar conectividad entre nodos con:
+Puedes verificar conectividad entre nodos con:
 ```bash
-ping Gates
+ping hahn
+ping nyquist
+ping demian
 ```
 
 ---
@@ -59,11 +61,11 @@ dpkg -l | grep glusterfs
 
 ## 5. Comprobación de conexión entre nodos (Peer)
 
-Desde un nodo (por ejemplo, Gates), agregar los otros nodos al clúster:
+Desde uno de los nodos (por ejemplo, `hahn`), agregar los otros nodos al clúster:
 
 ```bash
-sudo gluster peer probe Hopper    # Nodo Hopper
-sudo gluster peer probe Turing    # Nodo Turing
+sudo gluster peer probe nyquist
+sudo gluster peer probe demian
 ```
 
 Verificar estado de los peers:
@@ -85,34 +87,30 @@ sudo systemctl status glusterd
 En **cada nodo**, crear la carpeta donde GlusterFS almacenará los datos:
 
 ```bash
-sudo mkdir -p /glusterfs/johnsonvol
+sudo mkdir -p /glusterfs/homevol
 ```
 
 ---
 
-## 7. Crear el volumen GlusterFS
+## 7. Crear el volumen GlusterFS para /home
 
-Desde uno de los nodos (por ejemplo Gates), crear el volumen:
+Desde uno de los nodos (por ejemplo `hahn`), crear el volumen:
 
 ```bash
-sudo gluster volume create johnsonvol replica 2 arbiter 1 transport tcp \
-Gates:/glusterfs/johnsonvol \
-Hopper:/glusterfs/johnsonvol \
-Turing:/glusterfs/johnsonvol force
+sudo gluster volume create homevol replica 3 transport tcp hahn:/glusterfs/homevol nyquist:/glusterfs/homevol demian:/glusterfs/homevol force
 ```
 
 Explicación:
-- `replica 2`: Dos nodos tendrán los datos completos.
-- `arbiter 1`: El tercer nodo solo guarda metadatos.
+- `replica 3`: Todos los datos se replican en los tres nodos.
 - `transport tcp`: Comunicación vía TCP.
-- Los nombres (`Gates`, `Hopper`, `Turing`) deben estar definidos en `/etc/hosts`.
+- Los nombres deben estar definidos en `/etc/hosts`.
 
 ---
 
 ## 8. Iniciar el volumen
 
 ```bash
-sudo gluster volume start johnsonvol
+sudo gluster volume start homevol
 ```
 
 Verificar estado:
@@ -123,98 +121,55 @@ sudo gluster volume status
 
 ---
 
-## 9. Montaje del volumen en cada nodo
+## 9. Migrar /home a GlusterFS
 
-### Crear el punto de montaje:
-
-```bash
-sudo mkdir -p /mnt/glusterfs
-```
-
-### Montaje manual del volumen:
-
-> Reemplaza `10.0.0.5` con la IP privada del nodo Gates, que actuará como punto de acceso.
+Desde `hahn`, mover los datos actuales de `/home` al nuevo volumen:
 
 ```bash
-sudo mount -t glusterfs 10.0.0.5:/johnsonvol /mnt/glusterfs
-```
-
-Verificar montaje:
-
-```bash
-df -h | grep gluster
+sudo mkdir -p /mnt/glusterfs_home
+sudo mount -t glusterfs hahn:/homevol /mnt/glusterfs_home
+sudo rsync -av /home/ /mnt/glusterfs_home/
 ```
 
 ---
 
-## 10. Configurar montaje automático
+## 10. Montar el volumen en /home
 
-Editar el archivo `/etc/fstab`:
+En todos los nodos:
 
-```bash
-sudo nano /etc/fstab
-```
-
-Agregar al final:
-
-```
-10.0.0.5:/johnsonvol /mnt/glusterfs glusterfs defaults,_netdev 0 0
-```
-
-> Nuevamente, `10.0.0.5` es la IP del nodo Gates. Puedes usar la IP de cualquier nodo que esté en línea.
-
-Guardar y verificar:
+1. Agregar al archivo `/etc/fstab`:
 
 ```bash
-sudo umount /mnt/glusterfs
+echo 'hahn:/homevol /home glusterfs defaults,_netdev 0 0' | sudo tee -a /etc/fstab
+```
+
+2. Desmontar `/home` si es necesario (¡haz backup antes!):
+```bash
+sudo umount /home
+```
+
+3. Montar el volumen:
+```bash
 sudo mount -a
+```
+
+Verifica:
+```bash
+df -h | grep home
 ```
 
 ---
 
 ## 11. Pruebas de funcionamiento
 
-### Crear archivo de prueba:
+Desde cualquier nodo:
 
 ```bash
-sudo touch /mnt/glusterfs/testfile
+sudo touch /home/testfile_gluster
+ls -l /home/
 ```
 
-Verificar que aparece en otro nodo:
-
-```bash
-ls -l /mnt/glusterfs
-```
-
-### Probar replicación:
-
-```bash
-echo "GlusterFS funcionando correctamente" | sudo tee /mnt/glusterfs/prueba_gluster.txt
-```
-
-En otro nodo:
-
-```bash
-cat /mnt/glusterfs/prueba_gluster.txt
-```
-
-### Apagar un nodo y verificar disponibilidad:
-
-```bash
-sudo systemctl stop glusterd
-```
-
-Desde otro nodo:
-
-```bash
-cat /mnt/glusterfs/prueba_gluster.txt
-```
-
-Reiniciar el servicio:
-
-```bash
-sudo systemctl start glusterd
-```
+Debe verse en todos los nodos.
 
 ---
 
@@ -246,15 +201,15 @@ sudo gluster volume status
 df -h | grep gluster
 ```
 
-- Crear y validar archivo replicado:
+- Validar replicación:
 
 ```bash
-sudo touch /mnt/glusterfs/archivo_replicado.txt
+sudo touch /home/prueba_usuario.txt
+ls -l /home/
 ```
 
-Revisar en otro nodo:
+Y verificarlo en los otros nodos.
 
-```bash
-ls -l /mnt/glusterfs/
-cat /mnt/glusterfs/archivo_replicado.txt
-```
+---
+
+> ✅ Ahora tu directorio `/home` está replicado entre los tres nodos, eliminando el cuello de botella en `hahn` y asegurando disponibilidad y rendimiento distribuidos.

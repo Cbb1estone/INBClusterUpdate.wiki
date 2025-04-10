@@ -1,16 +1,35 @@
-# 👋 Bienvenido al Proyecto INBClusterUpdate
+# 🚀 **Bienvenido al Proyecto GlusterFS + NIS en Azure**  
 
-> 🧪 *Este repositorio está diseñado para replicar el modelo Gluster-FS utilizando Azure como campo de pruebas.*
+**¡Transformando infraestructuras con almacenamiento distribuido y gestión centralizada!**  
+
+---
+
+## 🌟 **¿Qué encontrarás aquí?**  
+
+Este repositorio documenta paso a paso cómo replicamos un **cluster con GlusterFS y NIS** utilizando **Microsoft Azure** como entorno de pruebas.  
+
+📌 **Perfecto si buscas:**  
+- Implementar un sistema de almacenamiento escalable (GlusterFS).  
+- Gestionar usuarios de manera centralizada (NIS).  
+- Aprender con ejemplos reales en la nube (Azure).  
 
 ---
 
-## 📚 ¿Qué encontrarás aquí?
+## 📖 **Explora la documentación**  
 
-Esta wiki está organizada para ayudarte paso a paso con los **conceptos clave**, **configuraciones** y **soluciones** que hemos implementado.
+🔹 **Guías paso a paso**  
+🔹 **Configuraciones clave**  
+🔹 **Soluciones a problemas comunes**  
 
-No te preocupes si no eres un experto en sistemas, hemos diseñado la documentación para que sea **clara**, **estructurada** y **accesible para todos los niveles**.
+*¡No necesitas ser un experto! Hemos priorizado claridad y practicidad.*  
 
 ---
+
+## 🛠️ **Tecnologías clave**  
+```bash
+🖥️ GlusterFS  →  Almacenamiento distribuido y redundante.  
+👥 NIS        →  Autenticación centralizada de usuarios.  
+☁️ Azure      →  Entorno de pruebas en la nube.  
 
 ## 🧭 Guía Rápida
 
@@ -22,9 +41,4 @@ No te preocupes si no eres un experto en sistemas, hemos diseñado la documentac
 
 ---
 
-## 💡 Consejos Útiles
-
-- Puedes clonar esta wiki localmente con el siguiente comando:
-
-```bash
-git clone https://github.com/Cbb1estone/INBClusterUpdate.wiki.git
+（￣︶￣）↗ ¡Únete al proyecto!

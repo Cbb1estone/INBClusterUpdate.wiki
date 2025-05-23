@@ -141,7 +141,7 @@ sudo rsync -av /home/ /mnt/glusterfs_home/
 
 ---
 
-## Montar el volumen en /home
+# Montar el volumen en /home
 
 En todos los nodos:
 

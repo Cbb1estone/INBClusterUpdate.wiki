@@ -39,7 +39,7 @@ Agrega las IPs privadas reales de tus nodos:
 ```
 172.24.220.121 hahn     # IP privada del nodo Hahn
 172.24.220.126 nyquist  # IP privada del nodo Nyquist
-172.24.220.124 demian   # IP privada del nodo Demian
+172.24.220.124 Fourier  # IP privada del nodo Fourier 
 ```
 
 Puedes verificar conectividad entre nodos con:
@@ -120,8 +120,16 @@ sudo gluster volume status
 ```
 
 ---
-
-## 9. Migrar /home a GlusterFS
+## 9. Crear punto de montaje en cliente
+```bash
+sudo mkdir -p /mnt/glusterfs_home
+```
+## 10. Montar el volumen 
+```bash
+sudo mount -t glusterfs hahn:homevol /mnt/glusterfs_home
+```
+_Se puede poner tanto hahn, nyquist o fourier (Cualquiera que este en la replica)_
+## EXTRA. Migrar /home a GlusterFS
 
 Desde `hahn`, mover los datos actuales de `/home` al nuevo volumen:
 
@@ -133,7 +141,7 @@ sudo rsync -av /home/ /mnt/glusterfs_home/
 
 ---
 
-## 10. Montar el volumen en /home
+## Montar el volumen en /home
 
 En todos los nodos:
 
@@ -160,7 +168,7 @@ df -h | grep home
 
 ---
 
-## 11. Pruebas de funcionamiento
+## Pruebas de funcionamiento
 
 Desde cualquier nodo:
 
@@ -173,7 +181,7 @@ Debe verse en todos los nodos.
 
 ---
 
-## 12. Información del volumen
+## Información del volumen
 
 ```bash
 sudo gluster volume info
@@ -181,7 +189,7 @@ sudo gluster volume info
 
 ---
 
-## 13. Verificación general
+## Verificación general
 
 - Ver peers del clúster:
 
@@ -211,5 +219,3 @@ ls -l /home/
 Y verificarlo en los otros nodos.
 
 ---
-
-> ✅ Ahora tu directorio `/home` está replicado entre los tres nodos, eliminando el cuello de botella en `hahn` y asegurando disponibilidad y rendimiento distribuidos.

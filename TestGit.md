@@ -4,7 +4,7 @@
 <img src="https://www.aluracursos.com/blog/assets/como-evitar-errores/en-caso-de-fuego.png" alt="github" width="200"/>
 
 ## Flujo típico
-Cuando se realice algún cambio en este repositorio, se tendrá que generar una [rama individual](## Ramificaciones) con tu nombre
+Cuando se realice algún cambio en este repositorio, se tendrá que generar una [rama individual](#Ramificaciones) con tu nombre
 ```shell
 # Clonar
 git clone https://github.com/lgs5728/clusterio-c13.git

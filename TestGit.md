@@ -11,15 +11,19 @@ git clone https://github.com/lgs5728/clusterio-c13.git
 cd clusterio-c13
 
 # Trabajar en una rama propia
-git checkout -b <STAFF>  "CAMBIAR SEGUN TU NOMBRE"
+git checkout -b <STAFF>  #CAMBIAR SEGUN TU NOMBRE
 
 # Hacer cambios (editar archivos)
 # Luego guardar:
-git add .  "EL PUNTO SIGNIFICA QUE SELECCIONA TODA TU CARPETA"
-git commit -m "Arreglo el bug X"
+git add .  #EL PUNTO SIGNIFICA QUE SELECCIONA TODA TU CARPETA
+git commit -m <"Descripción del cambio">
 
 # Subir cambios
-git push -u origin mi-rama
+# Si es la primera vez que subes tus cambios usar
+git push --set-upstream origin <STAFF> #NOMBRE DE TU RAMA
+
+# Si ya has realizado cambios de ahora en adelante usaras
+git push -u origin <STAFF> #EL NOMBRE DE TU RAMA
 
 # Actualizar desde main (si es necesario)
 git pull origin main

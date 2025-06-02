@@ -3,7 +3,29 @@
 
 <img src="https://www.aluracursos.com/blog/assets/como-evitar-errores/en-caso-de-fuego.png" alt="github" width="200"/>
 
+## Flujo típico
+```shell
+# Clonar
+git clone https://github.com/lgs5728/clusterio-c13.git
+cd clusterio-c13
 
+# Trabajar en una rama nueva
+git checkout -b mi-rama
+
+# Hacer cambios (editar archivos)
+# Luego guardar:
+git add .
+git commit -m "Arreglo el bug X"
+
+# Subir cambios
+git push -u origin mi-rama
+
+# Actualizar desde main (si es necesario)
+git pull origin main
+
+```
+
+-----
 ## Instalar dependencias
 1. Dentro de tu terminal linux corre los siguientes comandos
 

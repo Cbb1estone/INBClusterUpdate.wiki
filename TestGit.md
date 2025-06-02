@@ -1,5 +1,7 @@
 
-# Guia de uso github <img src="https://www.aluracursos.com/blog/assets/como-evitar-errores/en-caso-de-fuego.png" alt="github" width="200"/>
+# Guia de uso github 
+
+<img src="https://www.aluracursos.com/blog/assets/como-evitar-errores/en-caso-de-fuego.png" alt="github" width="200"/>
 
 
 ## Instalar dependencias

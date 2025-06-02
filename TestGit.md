@@ -11,7 +11,7 @@ git clone https://github.com/lgs5728/clusterio-c13.git
 cd clusterio-c13
 
 # Trabajar en una rama propia
-git checkout -b <STAFF>  "cAMBIAR SEGUN TU NOMBRE"
+git checkout -b <STAFF>  "CAMBIAR SEGUN TU NOMBRE"
 
 # Hacer cambios (editar archivos)
 # Luego guardar:

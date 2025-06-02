@@ -4,17 +4,18 @@
 <img src="https://www.aluracursos.com/blog/assets/como-evitar-errores/en-caso-de-fuego.png" alt="github" width="200"/>
 
 ## Flujo típico
+Cuanda trabajamos con 
 ```shell
 # Clonar
 git clone https://github.com/lgs5728/clusterio-c13.git
 cd clusterio-c13
 
-# Trabajar en una rama nueva
-git checkout -b mi-rama
+# Trabajar en una rama propia
+git checkout -b <STAFF>  "cAMBIAR SEGUN TU NOMBRE"
 
 # Hacer cambios (editar archivos)
 # Luego guardar:
-git add .
+git add .  "EL PUNTO SIGNIFICA QUE SELECCIONA TODA TU CARPETA"
 git commit -m "Arreglo el bug X"
 
 # Subir cambios

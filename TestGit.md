@@ -4,6 +4,8 @@
 <img src="https://www.aluracursos.com/blog/assets/como-evitar-errores/en-caso-de-fuego.png" alt="github" width="200"/>
 
 ## Flujo típico
+
+### Paso inicial(Único uso)
 Cuando se realice algún cambio en este repositorio, se tendrá que generar una [rama individual](#Ramificaciones) con tu nombre
 ```shell
 # Clonar
@@ -21,12 +23,20 @@ git commit -m <"Descripción del cambio">
 # Subir cambios
 # Si es la primera vez que subes tus cambios usar
 git push --set-upstream origin <STAFF> #NOMBRE DE TU RAMA
+```
 
+
+### Actualizaciones
+Verifica que estas en tu rama, debe tener una estructura similar a como se muestra en la [sección rama](#Ramificaciones)
+```shell
+# Actualizar desde main
+git pull origin main 
+```
+Debe de mostrar el mensaje "Already up to date"
+
+```shell
 # Si ya has realizado cambios de ahora en adelante usaras
 git push -u origin <STAFF> #EL NOMBRE DE TU RAMA
-
-# Actualizar desde main (si es necesario)
-git pull origin main
 
 ```
 

@@ -4,7 +4,7 @@
 <img src="https://www.aluracursos.com/blog/assets/como-evitar-errores/en-caso-de-fuego.png" alt="github" width="200"/>
 
 ## Flujo típico
-Cuanda trabajamos con 
+Cuando se realice algún cambio en este repositorio, se tendrá que generar una [rama individual](## Ramificaciones) con tu nombre
 ```shell
 # Clonar
 git clone https://github.com/lgs5728/clusterio-c13.git
@@ -110,7 +110,7 @@ git push origin main  # o "master" en repositorios antiguos
 ```bash
 git pull origin main
 ```
-Ramificaciones (branches)
+## Ramificaciones
 
 <img src="https://www.jquery-az.com/wp-content/uploads/2018/06/2.0_3-Git-checkout-branch.png" alt="branch" width="500"/>
 

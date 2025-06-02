@@ -34,6 +34,8 @@ git pull origin main
 ```
 Debe de mostrar el mensaje "Already up to date"
 
+Ahora si puedes empezar a modificar tu rama
+
 ```shell
 # Si ya has realizado cambios de ahora en adelante usaras
 git push -u origin <STAFF> #EL NOMBRE DE TU RAMA

@@ -4,71 +4,71 @@
 
 ## Requisitos
 
-- Cuenta en GitHub
-- Cuenta en Read the Docs
+- Cuenta en GitHub  
+- Cuenta en Read the Docs  
 
 ---
 
 ## 1. Crear el repositorio
 
-1. Inicia sesión en GitHub.
-2. Ve al siguiente [enlace](https://github.com/readthedocs/tutorial-template/).
-3. Haz clic en **Use this template** > **Create a new repository**.
-4. Ajusta lo siguiente:
-   - **Nombre**: Así se llamará tu repositorio.
-   - **Visibilidad**: selecciona **Público**.
+1. Inicia sesión en GitHub.  
+2. Ve al siguiente [link](https://github.com/readthedocs/tutorial-template/).  
+3. Haz clic en **Use this template** > **Create a new repository**.  
+4. Ajusta lo siguiente:  
+   - **Nombre**: Así se llamará tu repositorio.  
+   - **Visibilidad**: selecciona **Público**.  
 5. Haz clic en **Create repository**.
 
-![Plantilla de GitHub](/_static/images/tutorial/github-template.png)
+![Plantilla de GitHub](https://docs.readthedocs.com/platform/stable/_images/github-template.png)
 
 ---
 
 ## 2. Importar el proyecto
 
-1. En Read the Docs, haz clic en **Import a Project**.
-2. Busca el nombre de tu proyecto y haz clic en el icono **+** (si no aparece, presiona **refresh your repositories**).
+1. En Read the Docs, haz clic en **Import a Project**.  
+2. Busca el nombre de tu proyecto y haz clic en el icono **+**.  
+   (Si no aparece, presiona **refresh your repositories**).  
 3. Completa los detalles y haz clic en **Next**.
 
-![Actualización de repositorios](https://imgur.com/a/GWwKFhI)
+![Importación de proyecto](https://docs.readthedocs.com/platform/stable/_images/rtd-import-projects.gif)
 
-![Importación de proyecto](/_static/images/tutorial/rtd-import-projects.gif)
-
-![Página del proyecto](/_static/images/tutorial/rtd-project-home.png)
+![Actualización de repositorios](https://i.imgur.com/ScIBCe4.jpeg)
 
 ---
 
 ## 3. Verificar la compilación
 
-1. Haz clic en **Your documentation is building**.
+1. Haz clic en **Your documentation is building**.  
 2. Cuando termine, haz clic en **View docs** para ver el sitio publicado.
 
-![Compilación exitosa](/_static/images/tutorial/rtd-first-successful-build.png)
+![Compilación exitosa](https://docs.readthedocs.com/platform/stable/_images/rtd-first-successful-build.png)
 
-![Documentación publicada](/_static/images/tutorial/rtd-first-light.png)
+![Documentación publicada](https://docs.readthedocs.com/platform/stable/_images/rtd-first-light.png)
 
 ---
 
 ## 4. Actualizar proyecto
 
-1. Ve al proyecto en Read the Docs.
-2. Selecciona tu proyecto.
-3. Abre la pestaña **Builds**.
+1. Ve al proyecto en Read the Docs.  
+2. Selecciona tu proyecto.  
+3. Abre la pestaña **Builds**.  
 4. Presiona **Rebuild version**.
 
-![Actualización](https://imgur.com/a/S8ktFlx)
+![Actualización](https://i.imgur.com/pjEgsLt.jpeg)
 
 ---
 
 ## Crear cuenta en Read the Docs
 
-1. Ve a la página de registro.
-2. Haz clic en **Sign up with GitHub**.
-3. Autoriza la app con **Authorize readthedocs**.
+1. Ve a la página de registro.  
+2. Haz clic en **Sign up with GitHub**.  
+3. Autoriza la app con **Authorize readthedocs**.  
 
-![Autorización de GitHub](/_static/images/tutorial/github-authorization.png)
+![Autorización de GitHub](https://docs.readthedocs.com/platform/stable/_images/github-authorization.png)
 
 > **Nota:** Se solicitan permisos para instalar webhooks.
 
-4. Confirma tu correo y nombre de usuario. Luego haz clic en **Sign Up**.
+4. Confirma tu correo y nombre de usuario.  
+   Luego haz clic en **Sign Up**.
 
-![Panel vacío](/_static/images/tutorial/rtd-empty-dashboard.png)
+![Panel vacío](https://docs.readthedocs.com/platform/stable/_images/rtd-empty-dashboard.png)

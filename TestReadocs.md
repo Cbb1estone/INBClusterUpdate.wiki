@@ -100,3 +100,11 @@ Títulos y secciones
   ```rst
   Subtítulo
   ---------
+
+- Nivel 3 (Notas):
+  ```rst
+  >Tu texto aqui
+
+> **Nota:** Nota bonita.
+
+

@@ -72,3 +72,31 @@
    Luego haz clic en **Sign Up**.
 
 ![Panel vacío](https://docs.readthedocs.com/platform/stable/_images/rtd-empty-dashboard.png)
+
+# Sintaxis de escritura
+
+Negritas
+--------
+- Usando asteriscos dobles: **Texto en negritas**.
+- Usando guiones bajos dobles: __Texto en negritas__.
+
+Cursivas (Italics)
+------------------
+- Usando asteriscos simples: *Texto en cursiva*.
+- Usando guiones bajos simples: _Texto en cursiva_.
+
+Código/monospace
+----------------
+- Usando doble backticks: ``print("Hola mundo")``.
+
+Títulos y secciones
+===================
+- Nivel 1 (título principal):
+  ```rst
+  Título Principal
+  ================
+
+- Nivel 2 (subtitulo):
+  ```rst
+  Subtítulo
+  ---------

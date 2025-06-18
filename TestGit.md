@@ -8,7 +8,7 @@
 ### Paso inicial(Único uso)
 Cuando se realice algún cambio en este repositorio, se tendrá que generar una [rama individual](#Ramificaciones) con tu nombre
 ```shell
-# Clonar
+# Clonar tu repositorio usando https
 git clone https://github.com/lgs5728/clusterio-c13.git
 cd clusterio-c13
 

@@ -41,7 +41,7 @@
 1. Haz clic en **Your documentation is building**.  
 2. Cuando termine, haz clic en **View docs** para ver el sitio publicado.
 
-![Compilación exitosa](https://docs.readthedocs.com/platform/stable/_images/rtd-first-successful-build.png)
+![Compilación en proceso](https://i.imgur.com/i4vh0GW.png)
 
 ![Documentación publicada](https://docs.readthedocs.com/platform/stable/_images/rtd-first-light.png)
 

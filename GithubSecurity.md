@@ -49,9 +49,11 @@
 ![Sec6](https://i.imgur.com/2tSSZ8K.png)
 ![Sec7](https://i.imgur.com/Fc8jgzd.png)
 
-7.
+7. Finalmente activamos nuestra regla y guardamos los cambias realizados
 ![Sec8](https://i.imgur.com/mU8nmcy.png)
 ![Sec9](https://i.imgur.com/0vEWIL6.png)
+
+Las reglas activas se veran de esta forma
 ![Sec11](https://i.imgur.com/GpQefHf.png)
 
 ![Sec11](https://i.imgur.com/cqoTb40.png)

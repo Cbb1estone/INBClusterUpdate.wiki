@@ -86,3 +86,29 @@
 **Resultado final:**  
 <img src="https://i.imgur.com/GpQefHf.png" width="700" alt="Reglas activas">
 <img src="https://i.imgur.com/cqoTb40.png" width="700" alt="Vista final">
+
+# ✅ Aprobar Pull Request
+
+1. **Seleccionar el Pull Request**  
+   Dentro de la pestaña **Pull Requests**, elegir la solicitud a revisar
+
+   <img src="https://i.imgur.com/U1aTroh.png" width="700" alt="Lista de Pull Requests">
+
+2. **Verificar estado**  
+   Revisar si ya tiene aprobaciones previas o está pendiente. Si está pendiente, entrar en **Files changed**
+
+   <img src="https://i.imgur.com/VzIHoho.png" width="700" alt="Detalles del PR">
+
+3. **Realizar revisión**  
+   - Hacer clic en **Review changes**
+   - Escribir comentarios (opcional)
+   - Seleccionar **Approve**
+   - Confirmar la revisión
+
+   <img src="https://i.imgur.com/v0n8hnU.png" width="700" alt="Aprobar cambios">
+
+4. **Mergear cambios**  
+   Finalmente unir las ramas con la principal
+
+   <img src="https://i.imgur.com/LCaaZjW.png" width="700" alt="Botón de merge">
+   <img src="https://i.imgur.com/CfPfpmG.png" width="700" alt="Confirmar merge">

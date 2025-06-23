@@ -9,51 +9,80 @@
 > Flujo controlado = Código confiable c:  
 
 -----
+# 🛠 Agregar colaboradores al repositorio
 
-# Agregar colaboradores al repositorio
+---
 
-## Administradores
-1. Primero deberemos ir a la pestaña de settings dentro de nuesstro repositorio
-2. Seleccionamos **Collaborators**
-![settings](https://i.imgur.com/Lw13ICE.png)
-3. Presionamos la opcion de  **Add people**, dentro de esta buscaremos el usuario que deseamos agregar.
-4. Se le mandara una invitacion por correo al usuario destino por lo que debemos esperar a que el la acepte para ser colaborador.
-![add people1](https://i.imgur.com/Pm8nAW6.png)
-![add people2](https://i.imgur.com/z9WlWI1.png)
-![add people3](https://i.imgur.com/JBe2yXl.png)
+## 👨‍💼 **Administradores**
 
-> Nota: Podremos administrar los colaboradores en **Manage Acess**
-![Manage](https://i.imgur.com/vGXZRdj.png)  
+1. **Ir a Settings**  
+   Navegar a la pestaña de Settings del repositorio
 
-## Colaboradores
+   <img src="https://i.imgur.com/Lw13ICE.png" width="700" alt="Settings del repositorio">
 
-1. Buscar dentro de tu correo electronico la invitacion
-2. Aceptar la solicitud con tu cuenta de github iniciada.
-![collab1](https://i.imgur.com/R8dHqF1.png)
-![collab2](https://i.imgur.com/Hz9veqn.png)
+2. **Seleccionar Collaborators**  
+   En el menú lateral izquierdo
 
-# Configuracion de seguridad
-1. Seleccionamos la pestaña de **settings** dentro de nuestro repositorio
-2. Entramos dentro de la pagina de **branches** y seleccionamos **add branch ruleset**
-![Sec1](https://i.imgur.com/aNwxezs.png)
+3. **Agregar personas**  
+   Presionar "Add people" y buscar el usuario objetivo
 
-3. BYPASSS
-4. Dentro de **targets** seleccionamos la opcion de **add target** + **include by patterns**
-5. Ponemos el nombre de nuestra rama principal
-![Sec2](https://i.imgur.com/jHgv0R2.png)
-![Sec3](https://i.imgur.com/cEYa7ki.png)
-![Sec4](https://i.imgur.com/tR5nEYb.png)
-![Sec5](https://i.imgur.com/FLOw4qE.png)
+   <img src="https://i.imgur.com/Pm8nAW6.png" width="700" alt="Add people">
+   <img src="https://i.imgur.com/z9WlWI1.png" width="700" alt="Buscar usuario">
 
-6. Dentro de la seccion de reglas copiamos las siguientes configuraciones
-![Sec6](https://i.imgur.com/2tSSZ8K.png)
-![Sec7](https://i.imgur.com/Fc8jgzd.png)
+4. **Esperar confirmación**  
+   El usuario recibirá una invitación por correo
 
-7. Finalmente activamos nuestra regla y guardamos los cambias realizados
-![Sec8](https://i.imgur.com/mU8nmcy.png)
-![Sec9](https://i.imgur.com/0vEWIL6.png)
+   <img src="https://i.imgur.com/JBe2yXl.png" width="700" alt="Invitación enviada">
 
-Las reglas activas se veran de esta forma
-![Sec11](https://i.imgur.com/GpQefHf.png)
+> 📌 **Nota:** Los colaboradores se administran en  
+> **Manage Access**  
+> <img src="https://i.imgur.com/vGXZRdj.png" width="700" alt="Manage Access">
 
-![Sec11](https://i.imgur.com/cqoTb40.png)
+---
+
+## 👥 **Colaboradores**
+
+1. **Buscar invitación**  
+   Revisar el correo electrónico asociado a GitHub
+
+   <img src="https://i.imgur.com/R8dHqF1.png" width="700" alt="Invitación por correo">
+
+2. **Aceptar solicitud**  
+   Confirmar con la cuenta de GitHub iniciada
+
+   <img src="https://i.imgur.com/Hz9veqn.png" width="700" alt="Aceptar invitación">
+
+---
+
+# 🔒 **Configuración de seguridad**
+
+1. **Ir a Settings → Branches**  
+   Seleccionar "Add branch ruleset"
+
+   <img src="https://i.imgur.com/aNwxezs.png" width="700" alt="Branch ruleset">
+
+2. **Configurar reglas**  
+   - BYPASSS
+   - En Targets: "Add target" + "Include by patterns"
+   - Ingresar nombre de rama principal
+
+   <img src="https://i.imgur.com/jHgv0R2.png" width="700" alt="Add target">
+   <img src="https://i.imgur.com/cEYa7ki.png" width="700" alt="Include by patterns">
+   <img src="https://i.imgur.com/tR5nEYb.png" width="700" alt="Nombre de rama">
+   <img src="https://i.imgur.com/FLOw4qE.png" width="700" alt="Configuración inicial">
+
+3. **Establecer protecciones**  
+   Copiar estas configuraciones:
+
+   <img src="https://i.imgur.com/2tSSZ8K.png" width="700" alt="Reglas de protección 1">
+   <img src="https://i.imgur.com/Fc8jgzd.png" width="700" alt="Reglas de protección 2">
+
+4. **Activar y guardar**  
+   Finalizar la configuración
+
+   <img src="https://i.imgur.com/mU8nmcy.png" width="700" alt="Activar regla">
+   <img src="https://i.imgur.com/0vEWIL6.png" width="700" alt="Guardar cambios">
+
+**Resultado final:**  
+<img src="https://i.imgur.com/GpQefHf.png" width="700" alt="Reglas activas">
+<img src="https://i.imgur.com/cqoTb40.png" width="700" alt="Vista final">
